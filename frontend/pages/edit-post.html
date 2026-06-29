@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Post – Muses' Academy</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+
+<!-- Top bar -->
+<header style="height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(26,16,8,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:50">
+  <a href="/pages/feed.html" class="logo" style="padding:0">
+    <span style="font-size:1.2rem">🎭</span>
+    <div class="logo-text" style="font-size:1rem">Muses' Academy</div>
+  </a>
+  <div style="display:flex;gap:12px;align-items:center">
+    <div id="sidebar-user"></div>
+    <button id="logout-btn" class="btn btn-ghost btn-sm">Sign Out</button>
+  </div>
+</header>
+
+<div style="max-width:1100px;margin:32px auto;padding:0 24px">
+
+  <div style="margin-bottom:28px;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:2rem">Edit Post</h1>
+      <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px">Update your creative work</p>
+    </div>
+    <div style="display:flex;gap:10px">
+      <a href="javascript:history.back()" class="btn btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </a>
+    </div>
+  </div>
+
+  <form id="create-post-form">
+    <input type="hidden" id="selected-category" value="">
+    <input type="hidden" id="cover-url" value="">
+    <input type="hidden" id="media-urls-json" value="[]">
+    <input type="hidden" id="status-value" value="published">
+
+    <div class="create-layout">
+      <!-- Left: Main form -->
+      <div class="create-form">
+        <input type="text" id="post-title" class="title-input" placeholder="Your story begins with a title…" maxlength="255" required>
+
+        <div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Category</div>
+          <div class="category-pills" id="category-pills"></div>
+        </div>
+
+        <div>
+          <div id="formatting-toolbar" class="formatting-toolbar"></div>
+          <textarea id="content-textarea" class="content-textarea" placeholder="Write your story…"></textarea>
+        </div>
+
+        <div>
+          <label class="form-label">Excerpt</label>
+          <textarea id="excerpt" class="form-control" rows="2" placeholder="A brief summary…" maxlength="300"></textarea>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button type="submit" class="btn btn-primary btn-lg" style="flex:1;justify-content:center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Save Changes
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Settings panel -->
+      <div class="create-sidebar-panel">
+        <div class="panel-card">
+          <div class="panel-card-title">Publish Status</div>
+          <div class="publish-toggle">
+            <button type="button" class="toggle-btn" id="status-draft">Draft</button>
+            <button type="button" class="toggle-btn active" id="status-publish">Publish</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-title">Cover Image</div>
+          <div id="cover-drop-zone" class="drop-zone">
+            <div class="drop-zone-icon">🖼️</div>
+            <div class="drop-zone-text">Click or drag to upload cover</div>
+          </div>
+          <img id="cover-preview" class="cover-preview" style="display:none" alt="Cover preview">
+          <input type="file" id="cover-input" accept="image/*" style="display:none">
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-title">Media</div>
+          <div class="drop-zone" onclick="document.getElementById('media-input').click()" style="padding:16px">
+            <div class="drop-zone-icon" style="font-size:1.5rem">📎</div>
+            <div class="drop-zone-text">Attach media files</div>
+          </div>
+          <input type="file" id="media-input" accept="image/*,video/mp4,video/webm,audio/mp3,audio/wav" multiple style="display:none">
+          <div class="media-thumbs" id="media-thumbs"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-title">Live Preview</div>
+          <div id="live-preview" class="rich-content" style="font-size:0.88rem;max-height:300px;overflow-y:auto">
+            <p style="color:var(--text-secondary);font-style:italic">Preview will appear here…</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script src="../js/utils.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/post.js"></script>
+</body>
+</html>

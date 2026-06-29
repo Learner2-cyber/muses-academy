@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed – Muses' Academy</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- ── Left Sidebar ── -->
+  <aside class="sidebar">
+    <a href="/pages/feed.html" class="logo">
+      <span style="font-size:1.4rem">🎭</span>
+      <div>
+        <div class="logo-text">Muses' Academy</div>
+        <div class="logo-motto" data-i18n="common.motto">where artists find their muse</div>
+      </div>
+    </a>
+
+    <a href="/pages/feed.html" class="nav-item active">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="nav.home">Home</span>
+    </a>
+    <a href="/pages/search.html" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span data-i18n="nav.explore">Explore</span>
+    </a>
+    <a href="/pages/profile.html" class="nav-item" id="nav-profile">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span data-i18n="nav.profile">Profile</span>
+    </a>
+
+    <div class="sidebar-divider"></div>
+    <a href="/pages/create-post.html" class="create-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span data-i18n="nav.createPost">Create Post</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <div id="sidebar-user"></div>
+
+    <button id="logout-btn" class="nav-item" style="margin-top:auto;color:var(--text-secondary);cursor:pointer;background:none;border:none;width:100%;text-align:left">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span data-i18n="nav.signOut">Sign Out</span>
+    </button>
+  </aside>
+
+  <!-- ── Main Content ── -->
+  <main class="main-content">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="feed.title">Your Feed</h2>
+    </div>
+
+    <!-- Feed tabs -->
+    <div class="feed-tabs">
+      <button class="feed-tab active" id="tab-all" data-i18n="feed.forYou">For You</button>
+      <button class="feed-tab" id="tab-following" data-i18n="feed.following">Following</button>
+    </div>
+
+    <!-- Category filter -->
+    <div id="category-filter" class="filter-row" style="margin-bottom:24px"></div>
+
+    <!-- Posts grid -->
+    <div class="feed-grid stagger-children" id="feed-grid">
+      <!-- Populated by feed.js -->
+    </div>
+
+    <!-- Infinite scroll trigger -->
+    <div id="load-more-trigger"></div>
+    <div id="load-more-spinner" class="loading-spinner" style="display:none">
+      <div class="spinner"></div>
+    </div>
+  </main>
+
+  <!-- ── Right Sidebar ── -->
+  <aside class="right-sidebar">
+    <!-- Search -->
+    <div class="search-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="sidebar-search" placeholder="Search posts…" data-i18n-placeholder="common.searchPosts">
+    </div>
+
+    <!-- Trending categories -->
+    <div class="trending-card">
+      <div class="trending-title" data-i18n="feed.trending">Trending Categories</div>
+      <div id="trending-categories">
+        <div class="skeleton-text wide"></div>
+        <div class="skeleton-text wide"></div>
+        <div class="skeleton-text wide"></div>
+      </div>
+    </div>
+
+    <!-- Suggested users -->
+    <div class="trending-card" id="suggested-users-card">
+      <div class="trending-title" data-i18n="feed.whoToFollow">Who to Follow</div>
+      <div id="suggested-users">
+        <div class="user-row">
+          <div class="skeleton-avatar" style="width:32px;height:32px"></div>
+          <div style="flex:1"><div class="skeleton-text med"></div><div class="skeleton-text short"></div></div>
+        </div>
+        <div class="user-row">
+          <div class="skeleton-avatar" style="width:32px;height:32px"></div>
+          <div style="flex:1"><div class="skeleton-text med"></div><div class="skeleton-text short"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:0.72rem;color:var(--border);line-height:1.8;margin-top:auto">
+      <span data-i18n="common.copyright">© 2026 Muses' Academy</span> · <em data-i18n="common.motto">where artists find their muse</em>
+    </div>
+  </aside>
+</div>
+
+<!-- Bottom nav (mobile) -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-items">
+    <a href="/pages/feed.html" class="bottom-nav-item active">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span data-i18n="nav.home">Home</span>
+    </a>
+    <a href="/pages/search.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span data-i18n="nav.searchShort">Search</span>
+    </a>
+    <a href="/pages/create-post.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span data-i18n="nav.createShort">Create</span>
+    </a>
+    <a href="/pages/profile.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span data-i18n="nav.profile">Profile</span>
+    </a>
+  </div>
+</nav>
+
+<script src="../js/i18n.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/feed.js"></script>
+<script>
+// Fix nav links once user loads
+document.addEventListener('DOMContentLoaded', async () => {
+  const user = await Auth.loadCurrentUser();
+  if (user) {
+    document.getElementById('nav-profile').href = `/pages/profile.html?u=${user.username}`;
+  }
+});
+</script>
+</body>
+</html>

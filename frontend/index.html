@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muses' Academy – Where Artists Find Their Muse</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; }
+    .landing { max-width: 640px; padding: 40px 24px; }
+    .landing-logo { font-family: 'Playfair Display', serif; font-style: italic; font-size: 3.5rem; font-weight: 700; background: linear-gradient(135deg, var(--primary), var(--accent), var(--highlight)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; }
+    .landing-motto { font-style: italic; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 40px; }
+    .landing-desc { color: var(--text-secondary); line-height: 1.8; margin-bottom: 40px; font-size: 1rem; }
+    .landing-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    canvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .landing { position: relative; z-index: 1; }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <div class="landing animate-fade-in-up">
+    <div class="landing-logo">🎭 Muses' Academy</div>
+    <div class="landing-motto">where artists find their muse</div>
+    <p class="landing-desc">
+      A sanctuary for creatives. Share your visual art, photography, music, writing, and digital creations
+      with a community that truly understands the artistic journey.
+    </p>
+    <div class="landing-actions">
+      <a href="pages/register.html" class="btn btn-primary btn-lg">Join the Academy</a>
+      <a href="pages/login.html" class="btn btn-ghost btn-lg">Sign In</a>
+      <a href="pages/feed.html" class="btn btn-ghost btn-lg">Browse Posts</a>
+    </div>
+  </div>
+  <script src="js/utils.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => Utils.initParticles('particles-canvas'));</script>
+</body>
+</html>

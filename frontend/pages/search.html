@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search – Muses' Academy</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <a href="/pages/feed.html" class="logo">
+      <span style="font-size:1.4rem">🎭</span>
+      <div><div class="logo-text">Muses' Academy</div><div class="logo-motto" data-i18n="common.motto">where artists find their muse</div></div>
+    </a>
+    <a href="/pages/feed.html" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="nav.home">Home</span>
+    </a>
+    <a href="/pages/search.html" class="nav-item active">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span data-i18n="nav.explore">Explore</span>
+    </a>
+    <a href="/pages/profile.html" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span data-i18n="nav.profile">Profile</span>
+    </a>
+    <div class="sidebar-divider"></div>
+    <a href="/pages/create-post.html" class="create-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span data-i18n="nav.createPost">Create Post</span>
+    </a>
+    <div class="sidebar-divider"></div>
+    <div id="sidebar-user"></div>
+    <button id="logout-btn" class="nav-item" style="margin-top:auto;color:var(--text-secondary);cursor:pointer;background:none;border:none;width:100%;text-align:left">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span data-i18n="nav.signOut">Sign Out</span>
+    </button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="section-header" style="margin-bottom:24px">
+      <h2 class="section-title" data-i18n="search.title">Explore</h2>
+    </div>
+
+    <!-- Search bar -->
+    <div class="search-bar" style="margin-bottom:20px;max-width:600px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" data-i18n-placeholder="search.placeholder" placeholder="Search by title, content, or category…" autofocus style="font-size:1.05rem">
+    </div>
+
+    <!-- Category filter chips -->
+    <div id="category-filter" class="filter-row" style="margin-bottom:28px"></div>
+
+    <!-- Results count -->
+    <div id="results-count" style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:16px"></div>
+
+    <!-- Search results grid -->
+    <div class="feed-grid" id="search-results"></div>
+
+    <!-- Empty state -->
+    <div id="empty-search" class="empty-state" style="margin-top:40px;display:none">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-title" data-i18n="search.emptyTitle">Search for artists and artworks</div>
+      <div class="empty-desc" data-i18n="search.emptyDesc">Type a keyword above to discover posts across all categories in Muses' Academy.</div>
+    </div>
+  </main>
+
+  <!-- Right Sidebar -->
+  <aside class="right-sidebar">
+    <div class="trending-card">
+      <div class="trending-title" data-i18n="search.topCategories">Top Categories</div>
+      <div id="sidebar-categories"></div>
+    </div>
+    <div class="trending-card" style="margin-top:4px">
+      <div class="trending-title" data-i18n="search.tips">Search Tips</div>
+      <ul style="font-size:0.82rem;color:var(--text-secondary);line-height:2;list-style:none">
+        <li data-i18n="search.tip1">🎨 Search by art style</li>
+        <li data-i18n="search.tip2">📸 Find photographers by name</li>
+        <li data-i18n="search.tip3">🎵 Discover music compositions</li>
+        <li data-i18n="search.tip4">✍️ Browse poetry collections</li>
+        <li data-i18n="search.tip5">🖥️ Explore digital artworks</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<!-- Bottom nav -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-items">
+    <a href="/pages/feed.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span data-i18n="nav.home">Home</span>
+    </a>
+    <a href="/pages/search.html" class="bottom-nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span data-i18n="nav.searchShort">Search</span>
+    </a>
+    <a href="/pages/create-post.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span data-i18n="nav.createShort">Create</span>
+    </a>
+    <a href="/pages/profile.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/></svg>
+      <span data-i18n="nav.profile">Profile</span>
+    </a>
+  </div>
+</nav>
+
+<script src="../js/i18n.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+/* ensure t() is always callable even if i18n.js hasn't exposed it globally yet */
+function t(key) {
+  return (window.I18n && window.I18n.t) ? window.I18n.t(key) : key;
+}
+
+let activeCategory = '';
+let currentSearchQuery = '';
+
+function renderPostCard(p) {
+  const cover = Utils.coverUrl(p);
+  return `
+    <article class="post-card animate-fade-in-up" onclick="window.location='/pages/post-detail.html?id=${p.id}'">
+      ${cover
+        ? `<img class="post-cover" data-src="${cover}" src="" alt="${p.title}" loading="lazy">`
+        : `<div class="post-cover-placeholder">🎨</div>`}
+      <div class="post-body">
+        ${p.category ? `<span class="category-badge" style="color:${p.category.color}">${p.category.name}</span>` : ''}
+        <h3 class="post-title">${Utils.highlightTerm(p.title, currentSearchQuery)}</h3>
+        <p class="post-excerpt">${Utils.highlightTerm(p.excerpt || '', currentSearchQuery)}</p>
+        <div class="post-meta">
+          <div class="post-author">
+            <img class="avatar avatar-sm" src="${Utils.avatarUrl(p.author)}" alt="">
+            <span style="font-size:0.82rem">${p.author?.full_name || p.author?.username}</span>
+          </div>
+          <span style="font-size:0.78rem;color:var(--text-secondary)">${Utils.timeAgo(p.created_at)}</span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function setActiveChip(slug) {
+  document.querySelectorAll('#category-filter .chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.slug === slug);
+  });
+}
+
+function filterByCategory(slug) {
+  activeCategory = slug;
+  setActiveChip(slug);
+  runSearch();
+}
+
+async function loadCategoryChips() {
+  try {
+    const data = await API.categories.getAll();
+    const filterRow = document.getElementById('category-filter');
+    if (filterRow) {
+      filterRow.innerHTML =
+        `<button class="chip active" data-slug="">${t('filter.all')}</button>` +
+        data.categories.map(c => `
+          <button class="chip" data-slug="${c.slug}" style="border-color:${c.color}33">
+            <span style="width:8px;height:8px;border-radius:50%;background:${c.color};flex-shrink:0;display:inline-block;margin-right:6px"></span>${c.name}
+          </button>
+        `).join('');
+      filterRow.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => filterByCategory(btn.dataset.slug));
+      });
+    }
+    const sidebarEl = document.getElementById('sidebar-categories');
+    if (sidebarEl) {
+      sidebarEl.innerHTML = data.categories.map(c => `
+        <div class="trending-item" style="cursor:pointer" onclick="filterByCategory('${c.slug}')">
+          <span class="trending-cat-dot" style="background:${c.color}"></span>
+          <span class="trending-cat-name">${c.name}</span>
+          <span class="trending-cat-count">${Utils.formatNum(c.posts_count)}</span>
+        </div>
+      `).join('');
+    }
+  } catch {}
+}
+
+async function runSearch() {
+  const q = currentSearchQuery;
+  const results = document.getElementById('search-results');
+  const empty = document.getElementById('empty-search');
+  const count = document.getElementById('results-count');
+  results.innerHTML = Utils.renderSkeletonCards(6);
+  empty.style.display = 'none';
+
+  try {
+    let data;
+    if (q) {
+      const params = { q };
+      if (activeCategory) params.category = activeCategory;
+      data = await API.posts.searchPosts(params);
+    } else {
+      const params = { per_page: 24 };
+      if (activeCategory) params.category = activeCategory;
+      data = await API.posts.getFeed(params);
+    }
+
+    if (!data.posts.length) {
+      results.innerHTML = '';
+      if (count) count.textContent = '';
+      empty.style.display = '';
+      empty.querySelector('.empty-title').textContent = q
+        ? `${t('search.noResultsFor')} "${q}"`
+        : t('search.noCategoryPosts');
+      empty.querySelector('.empty-desc').textContent = q
+        ? t('search.tryDifferent')
+        : t('search.beFirstPost');
+      return;
+    }
+
+    if (count) count.textContent = `${data.total} ${t('search.results')}${q ? ` — "${q}"` : ''}`;
+    results.innerHTML = data.posts.map(renderPostCard).join('');
+    Utils.initLazyImages();
+  } catch(e) {
+    results.innerHTML = '';
+    empty.style.display = '';
+    empty.querySelector('.empty-title').textContent = t('search.emptyTitle');
+    empty.querySelector('.empty-desc').textContent = t('search.emptyDesc');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const user = await Auth.loadCurrentUser();
+  Auth.renderSidebarUser(user);
+  const btn = document.getElementById('logout-btn');
+  if (btn) btn.addEventListener('click', () => Auth.logout());
+
+  await loadCategoryChips();
+
+  const input = document.getElementById('search-input');
+  const doSearch = Utils.debounce(() => {
+    currentSearchQuery = input.value.trim();
+    runSearch();
+  }, 300);
+  if (input) {
+    input.addEventListener('input', doSearch);
+    const urlQ = new URLSearchParams(window.location.search).get('q') || '';
+    if (urlQ) { input.value = urlQ; currentSearchQuery = urlQ; }
+  }
+
+  runSearch();
+});
+</script>
+</body>
+</html>
